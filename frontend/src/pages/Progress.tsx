@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, Footprints } from 'lucide-react';
 import Reports from './Reports';
 import CalendarPage from './CalendarPage';
 import { useApp } from '../context/AppContext';
@@ -21,6 +21,16 @@ export default function Progress() {
           <CalendarDays size={14} /> {t('Daily tasks week')}
         </Link>
       </div>
+      <Link to="/health" className="card p-3.5 mb-4 flex items-center gap-3">
+        <span className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-white/[0.06] flex items-center justify-center flex-shrink-0">
+          <Footprints size={18} className="text-brand-600 dark:text-brand-400" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-semibold text-gray-900 dark:text-white">{t('Steps')}</span>
+          <span className="block text-xs text-gray-400">{t('Daily steps, goal days and streaks')}</span>
+        </span>
+        <span className="text-gray-300">›</span>
+      </Link>
       <div className="flex p-1 mb-5 rounded-xl bg-gray-100 dark:bg-[#2C2C2E]">
         {VIEWS.map(v => (
           <button key={v.key} onClick={() => setView(v.key)}

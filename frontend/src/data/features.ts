@@ -68,6 +68,17 @@ export const FEATURES: FeatureSection[] = [
     ],
   },
   {
+    title: 'Steps',
+    items: [
+      { title: 'Steps summary and charts', what: 'Your daily steps from the Apple Health app: today, 7-day average, goal days this month, streaks, best day, plus bar charts for 30 days and each month, which weekday you walk most, and a 7-day trend. It only shows your numbers, never advice.', where: 'Progress tab → Steps', check: 'Cards and charts show your steps; tapping a bar or a month shows its numbers', added: '2026-12-08' },
+      { title: 'Compare and calendar', what: 'This month against last month and this year against last year (same dates), a goal calendar with the days you met your goal coloured, and a year heatmap.', where: 'Steps → Compare / Calendar', check: 'Differences show in numbers and percent; tapping a day shows its steps', added: '2026-12-08' },
+      { title: 'Year view and records', what: 'Month by month totals, daily averages and goal days, personal records and a year in review.', where: 'Steps → Year', added: '2026-12-08' },
+      { title: 'Step goal', what: 'The default goal is 10,000 steps a day. Set a new goal from any date: earlier months keep the goal they had.', where: 'Steps → Summary → Your goal', check: 'After a change, old months still show their old goal days', added: '2026-12-08' },
+      { title: 'Import your Apple Health history', what: 'Start from your past steps. Export your Health data on the iPhone, choose the file here, check a few days against the Health app, then save. The file is read on your phone and never uploaded; only daily totals are saved.', where: 'Settings → Health: steps → Import my history', check: 'A preview shows days, first and last date and an average before anything is saved', added: '2026-12-08' },
+      { title: 'Daily sync from an iPhone Shortcut', what: 'Create a personal key and an iPhone Shortcut sends your last 7 days of steps. Missed days fill in later. The key can only send steps, and you can revoke it.', where: 'Settings → Health: steps', check: '"Last synced" updates after the Shortcut runs; a warning shows after 3 days without data', added: '2026-12-08' },
+    ],
+  },
+  {
     title: 'Family',
     items: [
       { title: 'Follow a family member', what: 'See if Mummy or Papa took their medicines today, their week, and low stock. Only medicines are shared. Habits, water and tasks stay private.', where: 'Settings → Family → Add → Follow someone’s medicines', check: 'Nothing is shared until they tap Accept on your invite link', added: '2026-11-14' },

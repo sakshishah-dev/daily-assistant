@@ -30,5 +30,7 @@ async function authedPost(path: string, body: unknown = {}) {
 // Everything else talks to Supabase directly, protected by row-level security.
 export const api = {
   testNotification: () => (isDemo() ? Promise.reject(new DemoOnly('Notifications')) : authedPost('/api/push/test')),
+  /** History import: only daily totals (already worked out on the phone) are sent. */
+  importSteps:      (days: { date: string; steps: number }[]) => (isDemo() ? Promise.reject(new DemoOnly('Importing steps')) : authedPost('/api/health/import', { days }) as Promise<{ ok: true; saved: number }>),
   deleteAccount:    () => (isDemo() ? Promise.reject(new DemoOnly('Deleting an account')) : authedPost('/api/account/delete')),
 };

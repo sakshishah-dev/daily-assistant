@@ -31,8 +31,11 @@ import FamilyAdd    from './pages/FamilyAdd';
 import FamilyJoin   from './pages/FamilyJoin';
 import FamilyPerson from './pages/FamilyPerson';
 import FamilyEditor from './pages/FamilyEditor';
+import Health       from './pages/Health';
+import HealthGoal   from './pages/HealthGoal';
+import HealthSync   from './pages/HealthSync';
 import { rememberJoin, takePendingJoin } from './lib/family';
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import CelebrationLayer from './components/ui/Celebration';
 import { Splash } from './components/ui/Skeleton';
@@ -40,6 +43,9 @@ import DemoBanner from './components/DemoBanner';
 import ConfirmHost from './components/ui/ConfirmDialog';
 import { t, getLang, savedLang } from './lib/i18n';
 import LanguageChooser from './components/LanguageChooser';
+
+// The history import (and its worker) is only downloaded when that screen is opened.
+const HealthImport = lazy(() => import('./pages/HealthImport'));
 
 /** Signed in: load the user's data, then onboarding or the main app. */
 function SignedInApp() {
@@ -117,6 +123,10 @@ function MainApp({ pathname }: { pathname: string }) {
         <Route path="/family/:linkId"       element={<FamilyPerson />} />
         <Route path="/family/:linkId/add"   element={<FamilyEditor />} />
         <Route path="/family/:linkId/edit/:id" element={<FamilyEditor />} />
+        <Route path="/health"               element={<Health />} />
+        <Route path="/health/goal"          element={<HealthGoal />} />
+        <Route path="/health/sync"          element={<HealthSync />} />
+        <Route path="/health/import"        element={<Suspense fallback={<Splash />}><HealthImport /></Suspense>} />
         <Route path="/reports"              element={<Navigate to="/progress" replace />} />
         <Route path="/calendar"             element={<Navigate to="/progress" replace />} />
         <Route path="/settings"             element={<Settings />} />

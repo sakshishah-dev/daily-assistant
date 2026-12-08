@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sun, Moon, Smartphone, Trash2, Download, Bell, BellOff, BellRing, Loader2, LogOut, MessageSquare, Shield, UploadCloud, User, Cloud, CloudOff, Mail, Users, BookOpen } from 'lucide-react';
+import { Sun, Moon, Smartphone, Trash2, Download, Bell, BellOff, BellRing, Loader2, LogOut, MessageSquare, Shield, UploadCloud, User, Cloud, CloudOff, Mail, Users, BookOpen, Footprints } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { NOTIFICATION_SLOTS, SLOT_ORDER } from '../utils/constants';
@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabase';
 import { isDemo } from '../lib/demo';
 import { api } from '../lib/api';
 import { hasLegacyData } from '../lib/sync';
+import { fetchHealthExport } from '../lib/healthData';
 import { confirmDialog } from '../components/ui/ConfirmDialog';
 import HolidayCard from '../components/HolidayCard';
 import { Skeleton } from '../components/ui/Skeleton';
@@ -72,6 +73,7 @@ export default function Settings() {
   };
 
   const exportData = async () => {
+    const health = isDemo() ? { steps: [], goals: [], keys: [] } : await fetchHealthExport();
     const [tasks, taskLogs, water] = isDemo() ? [{ data: [] }, { data: [] }, { data: [] }] : await Promise.all([
       supabase.from('daily_tasks').select('id, task_name, sort_order, is_active, created_at'),
       supabase.from('task_logs').select('task_id, date, completed, submitted_at'),
@@ -83,6 +85,7 @@ export default function Settings() {
       settings, reminders, doseLogs: dailyLogs,
       dailyTasks: tasks.data ?? [], dailyTaskLogs: taskLogs.data ?? [],
       waterSettings: profile.water ?? null, waterLogs: water.data ?? [],
+      steps: health.steps, stepGoals: health.goals, stepKeys: health.keys,
     }, null, 2);
     const blob = new Blob([payload], { type: 'application/json' });
     const url  = URL.createObjectURL(blob);
@@ -258,6 +261,16 @@ export default function Settings() {
         <span className="flex-1 min-w-0">
           <span className="block text-sm font-semibold text-gray-900 dark:text-white">{t('Family')}</span>
           <span className="block text-xs text-gray-400">{t('Follow a parent\'s medicines, or let family follow yours')}</span>
+        </span>
+        <span className="text-gray-300">›</span>
+      </Link>
+
+      {/* Health: steps sync (Shortcut key) and history import */}
+      <Link to="/health/sync" className="card p-4 mb-4 flex items-center gap-3">
+        <Footprints size={22} strokeWidth={1.7} className="text-brand-600 dark:text-brand-400" aria-hidden="true" />
+        <span className="flex-1 min-w-0">
+          <span className="block text-sm font-semibold text-gray-900 dark:text-white">{t('Health: steps')}</span>
+          <span className="block text-xs text-gray-400">{t('Shortcut key, last sync and history import')}</span>
         </span>
         <span className="text-gray-300">›</span>
       </Link>

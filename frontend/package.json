@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "esbuild test/schedule.test.ts --bundle --platform=node --outfile=/tmp/da-schedule-test.cjs --log-level=warning && node /tmp/da-schedule-test.cjs",
-    "test:api": "node test/scheduleLogic.test.mjs"
+    "test": "esbuild test/schedule.test.ts --bundle --platform=node --outfile=/tmp/da-schedule-test.cjs --log-level=warning && node /tmp/da-schedule-test.cjs && esbuild test/health.test.ts --bundle --platform=node --outfile=/tmp/da-health-test.cjs --log-level=warning && node /tmp/da-health-test.cjs",
+    "test:api": "node test/scheduleLogic.test.mjs && node test/healthApi.test.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-gujarati": "^5.3.0",

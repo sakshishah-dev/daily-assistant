@@ -1,3 +1,4 @@
+import { forgetHealthCache } from '../lib/healthStore';
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
@@ -39,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await supabase.auth.signOut();
     if (uid) localStorage.removeItem(userCacheKey(uid));
     localStorage.removeItem('da_task_checks_v1');
+    forgetHealthCache();
   };
 
   return (
