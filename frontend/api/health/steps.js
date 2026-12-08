@@ -1,4 +1,4 @@
-// POST /api/health/steps — the iPhone Shortcut posts recent days of step totals.
+// POST /api/health/steps - the iPhone Shortcut posts recent days of step totals.
 // Auth: "Authorization: Bearer <personal key>" (made in Settings > Health). The key can ONLY do this one thing.
 // Body: {"days":[{"date":"2026-12-07","steps":8123}, ...]} (up to 400 days). Returns counts only.
 import { json, onlyPost, limited } from '../_lib/http.js';

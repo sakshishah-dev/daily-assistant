@@ -1,4 +1,4 @@
-// POST /api/health/import — history import from the Apple Health export (parsed on the phone; only daily totals arrive here).
+// POST /api/health/import - history import from the Apple Health export (parsed on the phone; only daily totals arrive here).
 // Auth: the signed-in user's normal session token. Body: {"days":[{"date","steps"}, ...]} (up to 5000 days).
 import { json, onlyPost, requireUser, limited } from '../_lib/http.js';
 import { validateDays, saveDays, LIMITS, MAX_BODY_BYTES } from '../_lib/healthSteps.js';
